@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { AnimatePresence, motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, Download, ShieldCheck, Sparkles, Star } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { MicroDrop } from "@/components/WaterDrop";
@@ -217,16 +217,17 @@ function HeroCardStack({
     );
   }
 
+  const current = deck[active % deck.length];
   const prev = () => setActive((i) => (i - 1 + deck.length) % deck.length);
   const next = () => setActive((i) => (i + 1) % deck.length);
 
   return (
     <div
-      className="relative mx-auto w-full max-w-[420px] pb-14 pt-2 sm:pr-10"
+      className="relative mx-auto w-full max-w-[430px] pt-2"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* Ambient aquatic glow behind the deck */}
+      {/* Ambient aquatic glow behind the card */}
       <div
         aria-hidden
         className="pointer-events-none absolute -inset-6 rounded-full opacity-60 blur-3xl"
@@ -235,92 +236,65 @@ function HeroCardStack({
 
       <motion.div
         style={{ x: reduced ? 0 : shiftX, y: reduced ? 0 : shiftY }}
-        className="relative h-[400px] w-full sm:h-[430px]"
+        className="relative h-[420px] w-full sm:h-[445px]"
       >
-        {deck.map((product, idx) => {
-          const offset = (idx - active + deck.length) % deck.length;
-          const isFront = offset === 0;
-          const layerScale = Math.max(0.8, 1 - offset * 0.065);
-          const layerX = offset * 22;
-          const layerY = offset * 14;
-          const layerRotate = offset * 3.5;
-          const layerOpacity = Math.max(0.35, 1 - offset * 0.22);
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={current.id}
+            initial={reduced ? { opacity: 1 } : { opacity: 0, x: 28, scale: 0.97 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            exit={reduced ? { opacity: 0 } : { opacity: 0, x: -28, scale: 0.97 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="h-full w-full"
+          >
+            <div className="flex h-full flex-col overflow-hidden rounded-[28px] border border-sky/45 bg-gradient-to-b from-white/18 to-ocean/92 p-3.5 shadow-[0_32px_70px_-24px_rgba(4,18,40,0.95)] backdrop-blur-xl">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px]">
+                <CoverArt product={current} />
+                {current.badge && (
+                  <span className="absolute left-3 top-3 rounded-full bg-navy/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-aqua backdrop-blur-md">
+                    {current.badge}
+                  </span>
+                )}
+              </div>
 
-          return (
-            <motion.div
-              key={product.id}
-              initial={false}
-              animate={{
-                scale: layerScale,
-                x: layerX,
-                y: layerY,
-                rotate: layerRotate,
-                opacity: layerOpacity,
-                zIndex: deck.length - offset,
-              }}
-              transition={{ type: "spring", stiffness: 260, damping: 26 }}
-              onClick={() => {
-                if (!isFront) setActive(idx);
-              }}
-              className={`absolute inset-0 origin-bottom-left ${isFront ? "" : "cursor-pointer"}`}
-            >
-              <div
-                className={`flex h-full flex-col overflow-hidden rounded-[26px] border p-3 shadow-[0_32px_70px_-24px_rgba(4,18,40,0.95)] backdrop-blur-xl transition-colors ${
-                  isFront
-                    ? "border-sky/45 bg-gradient-to-b from-white/18 to-ocean/90"
-                    : "border-white/20 bg-ocean/80 hover:border-sky/40"
-                }`}
-              >
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[18px]">
-                  <CoverArt product={product} />
-                  {product.badge && (
-                    <span className="absolute left-3 top-3 rounded-full bg-navy/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-aqua backdrop-blur-md">
-                      {product.badge}
-                    </span>
-                  )}
+              <div className="flex flex-1 flex-col justify-between px-2 pb-1 pt-4">
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-sky">
+                    {current.category_name ?? current.category}
+                  </p>
+                  <h3 className="mt-1 line-clamp-1 font-display text-xl font-extrabold text-white">
+                    {current.title}
+                  </h3>
+                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-sky-100/80">
+                    {current.subtitle}
+                  </p>
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between px-2 pb-1 pt-3.5">
+                <div className="mt-3 flex items-center justify-between gap-3 border-t border-white/12 pt-3">
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-sky">
-                      {product.category_name ?? product.category}
-                    </p>
-                    <h3 className="mt-1 line-clamp-1 font-display text-lg font-extrabold text-white sm:text-xl">
-                      {product.title}
-                    </h3>
-                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-sky-100/75">
-                      {product.subtitle}
-                    </p>
+                    <span className="font-display text-xl font-extrabold text-white">
+                      {money(current.price_cents, currencySymbol)}
+                    </span>
+                    <span className="ml-2 text-[10px] font-semibold uppercase tracking-wider text-aqua">
+                      Instant PDF
+                    </span>
                   </div>
-
-                  <div className="mt-3 flex items-center justify-between gap-3 border-t border-white/12 pt-3">
-                    <div>
-                      <span className="font-display text-xl font-extrabold text-white">
-                        {money(product.price_cents, currencySymbol)}
-                      </span>
-                      <span className="ml-2 text-[10px] font-semibold uppercase tracking-wider text-aqua">
-                        Instant PDF
-                      </span>
-                    </div>
-                    {isFront && (
-                      <Link
-                        href={`/shop/${product.slug}`}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-bright to-aqua px-4 py-2 text-xs font-bold text-white shadow-lg transition hover:brightness-110"
-                      >
-                        View book <ArrowRight size={13} />
-                      </Link>
-                    )}
-                  </div>
+                  <Link
+                    href={`/shop/${current.slug}`}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-bright to-aqua px-4 py-2 text-xs font-bold text-white shadow-lg transition hover:brightness-110"
+                  >
+                    View book <ArrowRight size={13} />
+                  </Link>
                 </div>
               </div>
-            </motion.div>
-          );
-        })}
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </motion.div>
 
-      {/* Deck controls */}
+      {/* Carousel controls */}
       {deck.length > 1 && (
-        <div className="mt-8 flex items-center justify-center gap-3 sm:pr-6">
+        <div className="mt-5 flex items-center justify-center gap-3">
           <button
             type="button"
             onClick={prev}
