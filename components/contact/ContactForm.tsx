@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
-import { DropShape } from "@/components/WaterDrop";
+import { LogoDrop } from "@/components/WaterDrop";
 
 export function ContactForm({ supportEmail }: { supportEmail: string }) {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
@@ -178,7 +178,7 @@ export function ContactDecor() {
   return (
     <div className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-navy via-ocean to-royal p-7 text-white">
       <div aria-hidden className="absolute -right-10 -top-10 size-44 rounded-full bg-sky/20 blur-2xl" />
-      <DropShape size={56} idle />
+      <LogoDrop size={56} />
       <h3 className="mt-5 font-display text-xl font-bold">We answer everything</h3>
       <p className="mt-2 text-sm leading-relaxed text-slate-300">
         Licensing question, broken file, invoice needed for your accountant — send it over. Average reply time is under

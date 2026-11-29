@@ -36,8 +36,6 @@ export function LogoDrop({
   const glossId = `lgl-${uid}`;
   const innerId = `lin-${uid}`;
 
-  const duration = 3.2;
-
   return (
     <span
       className={`dd-drop relative inline-flex shrink-0 items-center justify-center ${className}`}
@@ -52,9 +50,9 @@ export function LogoDrop({
         style={{ overflow: "visible", position: "relative", zIndex: 2 }}
       >
         <defs>
-          <linearGradient id={gradId} x1="24" y1="6" x2="40" y2="54" gradientUnits="userSpaceOnUse">
+          <linearGradient id={gradId} x1="22" y1="6" x2="42" y2="54" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#A5F3FC" />
-            <stop offset="38%" stopColor="#38BDF8" />
+            <stop offset="40%" stopColor="#38BDF8" />
             <stop offset="100%" stopColor="#1D4ED8" />
           </linearGradient>
           <radialGradient
@@ -62,162 +60,88 @@ export function LogoDrop({
             cx="0"
             cy="0"
             r="1"
-            gradientTransform="translate(27 22) rotate(48) scale(13 18)"
+            gradientTransform="translate(26 22) rotate(48) scale(14 19)"
           >
             <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
             <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
           </radialGradient>
           <linearGradient id={innerId} x1="22" y1="34" x2="42" y2="48" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
-            <stop offset="50%" stopColor="#A5F3FC" stopOpacity="0.65" />
+            <stop offset="50%" stopColor="#A5F3FC" stopOpacity="0.7" />
             <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
           </linearGradient>
         </defs>
 
-        {/* Top meniscus / liquid source */}
-        <motion.path
-          d="M21 5.5 C26 5.5 28 9.5 32 9.5 C36 9.5 38 5.5 43 5.5"
-          fill="none"
-          stroke="rgba(125,211,252,0.75)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          animate={
-            reduced
-              ? {}
-              : {
-                  opacity: [0.5, 0.95, 0.95, 0.4, 0.5],
-                  scaleX: [0.9, 1.05, 1.0, 0.85, 0.9],
-                }
-          }
-          style={{ transformOrigin: "32px 6px" }}
-          transition={{ duration, repeat: Infinity, times: [0, 0.25, 0.58, 0.68, 1], ease: "easeInOut" }}
+        {/* Subtle frosted glass silhouette so the mark stays iconic throughout the cycle */}
+        <path
+          d="M32 7c-1.3 0-2.4.8-3.1 2.1C26 14.8 15.5 30.1 15.5 37.3c0 9 7.4 16.2 16.5 16.2s16.5-7.2 16.5-16.2c0-7.2-10.5-22.5-13.4-28.2-.7-1.3-1.8-2.1-3.1-2.1Z"
+          fill="rgba(56, 189, 248, 0.1)"
+          stroke="rgba(125, 211, 252, 0.35)"
+          strokeWidth="1.2"
         />
 
-        {/* Surface-tension neck connecting top meniscus to growing droplet */}
+        {/* Next droplet bead beginning to form at the top while the previous one lands */}
         {!reduced && (
-          <motion.path
-            d="M29.2 7.5 Q32 14 34.8 7.5 L33.5 16 Q32 18 30.5 16 Z"
-            fill={`url(#${gradId})`}
-            style={{ transformOrigin: "32px 7.5px" }}
-            animate={{
-              opacity: [0, 0.9, 0.85, 0.5, 0, 0],
-              scaleY: [0.3, 1, 1.35, 0.2, 0, 0],
-              scaleX: [0.7, 1, 0.55, 0.15, 0, 0],
-            }}
-            transition={{
-              duration,
-              repeat: Infinity,
-              times: [0, 0.18, 0.52, 0.61, 0.65, 1],
-              ease: "easeInOut",
-            }}
+          <circle
+            cx="32"
+            cy="9"
+            r="3.2"
+            fill="#7DD3FC"
+            className="dd-bead-anim"
           />
         )}
 
-        {/* Forming, filling, and falling water droplet */}
-        <motion.g
-          style={{ transformOrigin: "32px 8px" }}
-          animate={
-            reduced
-              ? { y: 8, scale: 1, opacity: 1 }
-              : {
-                  scale: [0.22, 0.52, 0.94, 1.02, 0.95, 0.88, 0.45, 0.22],
-                  scaleY: [0.24, 0.58, 0.98, 1.08, 1.04, 1.12, 0.42, 0.24],
-                  y: [0, 2, 5, 7, 12, 34, 42, 0],
-                  opacity: [0, 1, 1, 1, 1, 0.95, 0, 0],
-                }
-          }
-          transition={{
-            duration,
-            repeat: Infinity,
-            times: [0, 0.14, 0.48, 0.58, 0.65, 0.81, 0.87, 1],
-            ease: ["easeOut", "easeInOut", "easeInOut", "easeIn", "easeIn", "easeOut", "linear"],
-          }}
-        >
-          {/* Main teardrop silhouette */}
+        {/* Main forming, filling, and falling water droplet */}
+        <g className={reduced ? "" : "dd-drop-anim"}>
           <path
-            d="M32 6.5c-1.3 0-2.4.8-3.1 2.1C26 14.3 15.5 29.6 15.5 36.8c0 9 7.4 16.2 16.5 16.2s16.5-7.2 16.5-16.2c0-7.2-10.5-22.5-13.4-28.2-.7-1.3-1.8-2.1-3.1-2.1Z"
+            d="M32 7c-1.3 0-2.4.8-3.1 2.1C26 14.8 15.5 30.1 15.5 37.3c0 9 7.4 16.2 16.5 16.2s16.5-7.2 16.5-16.2c0-7.2-10.5-22.5-13.4-28.2-.7-1.3-1.8-2.1-3.1-2.1Z"
             fill={`url(#${gradId})`}
           />
-          {/* Specular gloss */}
           <path
-            d="M32 6.5c-1.3 0-2.4.8-3.1 2.1C26 14.3 15.5 29.6 15.5 36.8c0 9 7.4 16.2 16.5 16.2s16.5-7.2 16.5-16.2c0-7.2-10.5-22.5-13.4-28.2-.7-1.3-1.8-2.1-3.1-2.1Z"
+            d="M32 7c-1.3 0-2.4.8-3.1 2.1C26 14.8 15.5 30.1 15.5 37.3c0 9 7.4 16.2 16.5 16.2s16.5-7.2 16.5-16.2c0-7.2-10.5-22.5-13.4-28.2-.7-1.3-1.8-2.1-3.1-2.1Z"
             fill={`url(#${glossId})`}
           />
-          {/* Internal caustic reflection */}
-          <ellipse cx="32" cy="42" rx="10.2" ry="5.2" fill={`url(#${innerId})`} opacity="0.85" />
+          <ellipse cx="32" cy="42.5" rx="10.2" ry="5.2" fill={`url(#${innerId})`} opacity="0.88" />
           <path
-            d="M23.5 41.2c2.7-2.2 14.3-2.2 17 0"
+            d="M23.5 41.7c2.7-2.2 14.3-2.2 17 0"
             stroke="#ffffff"
-            strokeOpacity="0.5"
+            strokeOpacity="0.52"
             strokeWidth="1.4"
             strokeLinecap="round"
             fill="none"
           />
-          {/* Crisp highlight */}
           <ellipse
             cx="24.8"
-            cy="23.5"
+            cy="24"
             rx="3.6"
             ry="5.8"
-            transform="rotate(-22 24.8 23.5)"
+            transform="rotate(-22 24.8 24)"
             fill="#ffffff"
-            fillOpacity="0.6"
+            fillOpacity="0.62"
           />
           <ellipse
             cx="23.9"
-            cy="20.6"
+            cy="21.1"
             rx="1.4"
             ry="2.2"
-            transform="rotate(-22 23.9 20.6)"
+            transform="rotate(-22 23.9 21.1)"
             fill="#ffffff"
             fillOpacity="0.95"
           />
-        </motion.g>
+        </g>
 
-        {/* Bottom impact ripple when the droplet lands */}
+        {/* Crisp bottom impact ripple when the droplet lands */}
         {!reduced && (
-          <>
-            <motion.ellipse
-              cx="32"
-              cy="64"
-              rx="14"
-              ry="4"
-              fill="none"
-              stroke="#67E8F9"
-              strokeWidth="1.6"
-              style={{ transformOrigin: "32px 64px" }}
-              animate={{
-                scale: [0.2, 0.2, 0.3, 1.35, 1.75],
-                opacity: [0, 0, 0.85, 0.45, 0],
-              }}
-              transition={{
-                duration,
-                repeat: Infinity,
-                times: [0, 0.78, 0.82, 0.92, 0.99],
-                ease: "easeOut",
-              }}
-            />
-            <motion.ellipse
-              cx="32"
-              cy="64"
-              rx="9"
-              ry="2.6"
-              fill="none"
-              stroke="#38BDF8"
-              strokeWidth="1.2"
-              style={{ transformOrigin: "32px 64px" }}
-              animate={{
-                scale: [0.2, 0.2, 0.4, 1.15, 1.45],
-                opacity: [0, 0, 0.7, 0.3, 0],
-              }}
-              transition={{
-                duration,
-                repeat: Infinity,
-                times: [0, 0.81, 0.85, 0.95, 1],
-                ease: "easeOut",
-              }}
-            />
-          </>
+          <ellipse
+            cx="32"
+            cy="65"
+            rx="13"
+            ry="3.6"
+            fill="none"
+            stroke="#67E8F9"
+            strokeWidth="1.6"
+            className="dd-ripple-anim"
+          />
         )}
       </svg>
 

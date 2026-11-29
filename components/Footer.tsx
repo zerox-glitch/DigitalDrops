@@ -50,7 +50,68 @@ export function Footer({
   }
 
   return (
-    <footer className="relative overflow-hidden bg-ocean pb-8 pt-16 text-slate-soft">
+    <footer className="relative overflow-hidden bg-ocean pb-8 pt-20 text-slate-soft">
+      {/* Animated multi-layered water waves flowing across the top & backdrop of the footer */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-24 overflow-hidden">
+        <div className="wave-layer-footer-a absolute inset-y-0 left-0 flex w-[200%] opacity-25">
+          <svg viewBox="0 0 1200 100" preserveAspectRatio="none" className="h-full w-1/2">
+            <path
+              d="M0 42 C180 8, 360 76, 540 38 C720 0, 900 72, 1080 34 C1140 22, 1175 34, 1200 42 L1200 100 L0 100 Z"
+              fill="url(#footerWaveA1)"
+            />
+            <defs>
+              <linearGradient id="footerWaveA1" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.4" />
+                <stop offset="50%" stopColor="#22D3EE" stopOpacity="0.65" />
+                <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.4" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <svg viewBox="0 0 1200 100" preserveAspectRatio="none" className="h-full w-1/2">
+            <path
+              d="M0 42 C180 8, 360 76, 540 38 C720 0, 900 72, 1080 34 C1140 22, 1175 34, 1200 42 L1200 100 L0 100 Z"
+              fill="url(#footerWaveA2)"
+            />
+            <defs>
+              <linearGradient id="footerWaveA2" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.4" />
+                <stop offset="50%" stopColor="#22D3EE" stopOpacity="0.65" />
+                <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.4" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div className="wave-layer-footer-b absolute inset-y-0 left-0 flex w-[200%] opacity-18">
+          <svg viewBox="0 0 1200 100" preserveAspectRatio="none" className="h-full w-1/2">
+            <path
+              d="M0 56 C200 90, 400 18, 600 52 C800 86, 1000 16, 1200 56 L1200 100 L0 100 Z"
+              fill="url(#footerWaveB1)"
+            />
+            <defs>
+              <linearGradient id="footerWaveB1" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#0EA5E9" stopOpacity="0.35" />
+                <stop offset="50%" stopColor="#7DD3FC" stopOpacity="0.55" />
+                <stop offset="100%" stopColor="#0EA5E9" stopOpacity="0.35" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <svg viewBox="0 0 1200 100" preserveAspectRatio="none" className="h-full w-1/2">
+            <path
+              d="M0 56 C200 90, 400 18, 600 52 C800 86, 1000 16, 1200 56 L1200 100 L0 100 Z"
+              fill="url(#footerWaveB2)"
+            />
+            <defs>
+              <linearGradient id="footerWaveB2" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#0EA5E9" stopOpacity="0.35" />
+                <stop offset="50%" stopColor="#7DD3FC" stopOpacity="0.55" />
+                <stop offset="100%" stopColor="#0EA5E9" stopOpacity="0.35" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky/40 to-transparent" />
+      </div>
+
       <div
         aria-hidden
         className="pointer-events-none absolute -left-24 -top-24 size-[420px] rounded-full opacity-40 blur-3xl"
