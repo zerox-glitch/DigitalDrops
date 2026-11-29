@@ -21,9 +21,9 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   const [products, categories, stats, settings] = await Promise.all([
-    getProducts({ limit: 12 }),
-    getCategories(),
-    getStats(),
+    getProducts({ limit: 12 }).catch(() => []),
+    getCategories().catch(() => []),
+    getStats().catch(() => ({ products: 0, customers: 0, rating: 4.9, downloads: 0 })),
     getSettings(),
   ]);
 
@@ -65,16 +65,26 @@ export default async function HomePage() {
           </Link>
         </Reveal>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {showcase.map((product, i) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              index={i}
-              currencySymbol={settings.currencySymbol}
-            />
-          ))}
-        </div>
+        {showcase.length === 0 ? (
+          <div className="mt-8 rounded-[24px] border border-dashed border-sky/40 bg-mist/30 px-6 py-16 text-center">
+            <MicroDrop size={26} className="mx-auto" color="#38BDF8" />
+            <h3 className="mt-4 font-display text-xl font-bold text-navy">No products available yet</h3>
+            <p className="mx-auto mt-2 max-w-md text-sm text-slate-500">
+              Our next digital drop is being prepared. Check back soon for new ebooks, templates, and toolkits.
+            </p>
+          </div>
+        ) : (
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {showcase.map((product, i) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                index={i}
+                currencySymbol={settings.currencySymbol}
+              />
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="bg-mist/40 py-16 sm:py-20" aria-labelledby="categories-heading">
