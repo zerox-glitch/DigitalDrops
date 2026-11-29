@@ -81,14 +81,6 @@ export function Navbar({
 
   return (
     <>
-      {announcementEnabled && announcement && (
-        <div className="relative z-40 overflow-hidden bg-gradient-to-r from-[#06182E] via-royal to-[#0284C7] text-white">
-          <div className="container-drops flex items-center justify-center gap-2 py-1.5 text-center text-[11px] font-medium tracking-wide sm:text-xs">
-            <span className="inline-block size-1.5 animate-pulse rounded-full bg-aqua" />
-            {announcement}
-          </div>
-        </div>
-      )}
       <header
         className={`sticky top-0 z-50 transition-all duration-300 ${
           scrolled ? "navbar-water-glass-scrolled" : "navbar-water-glass"
