@@ -229,7 +229,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <section className="bg-mist/40 py-12">
           <div className="container-drops">
             <h2 className="font-display text-2xl font-bold text-navy">You might also like</h2>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3">
               {relatedFiltered.map((p, i) => (
                 <ProductCard key={p.id} product={p} index={i} currencySymbol={settings.currencySymbol} />
               ))}

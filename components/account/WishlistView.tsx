@@ -59,7 +59,7 @@ export function WishlistView({
   }
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3">
       {shown.map((product, i) => (
         <ProductCard key={product.id} product={product} index={i} currencySymbol={currencySymbol} />
       ))}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Brush, Compass, Gem, Heart, Sparkles } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
-import { DropShape } from "@/components/WaterDrop";
+import { LogoDrop } from "@/components/WaterDrop";
 import { StatsRow } from "@/components/home/Hero";
 import { getStats } from "@/lib/store";
 
@@ -81,7 +81,7 @@ export default async function AboutPage() {
           <div className="space-y-4">
             <div className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-navy via-ocean to-royal p-7 text-white">
               <div aria-hidden className="absolute -right-8 -top-8 size-40 rounded-full bg-sky/25 blur-2xl" />
-              <DropShape size={64} idle />
+              <LogoDrop size={64} />
               <p className="mt-5 font-display text-xl font-bold leading-snug">
                 &ldquo;Make the small thing properly and people will notice.&rdquo;
               </p>

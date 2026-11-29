@@ -92,37 +92,37 @@ export function ProductCard({
         <Heart size={16} fill={saved ? "currentColor" : "none"} />
       </button>
 
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
-        <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-royal/70">
+      <div className="flex flex-1 flex-col p-2.5 sm:p-5">
+        <div className="flex items-center gap-1.5 text-[9.5px] font-semibold uppercase tracking-[0.12em] text-royal/70 sm:text-[11px] sm:tracking-[0.14em]">
           {product.category_name ?? product.category}
         </div>
-        <h3 className="mt-1.5 font-display text-[1.05rem] font-bold leading-snug text-navy">
+        <h3 className="mt-1 line-clamp-2 font-display text-[13px] font-bold leading-snug text-navy sm:mt-1.5 sm:text-[1.05rem]">
           <Link href={`/shop/${product.slug}`} className="link-underline">
             {product.title}
           </Link>
         </h3>
-        <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-slate-500">{product.subtitle}</p>
+        <p className="mt-0.5 hidden line-clamp-2 text-[13px] leading-relaxed text-slate-500 sm:mt-1 sm:block">{product.subtitle}</p>
 
-        <div className="mt-3 flex items-center gap-1.5">
-          <Stars rating={Number(product.rating)} />
-          <span className="text-[11px] text-slate-400">
-            {Number(product.rating).toFixed(1)} ({product.rating_count})
+        <div className="mt-1.5 flex items-center gap-1 sm:mt-3 sm:gap-1.5">
+          <Stars rating={Number(product.rating)} size={11} />
+          <span className="text-[10px] text-slate-400 sm:text-[11px]">
+            {Number(product.rating).toFixed(1)}
           </span>
         </div>
 
-        <div className="mt-auto flex items-end justify-between gap-3 pt-4">
+        <div className="mt-auto flex flex-col gap-2 pt-2.5 sm:flex-row sm:items-end sm:justify-between sm:gap-3 sm:pt-4">
           <div>
-            <div className="flex items-baseline gap-2">
-              <span className="font-display text-lg font-extrabold text-navy">
+            <div className="flex items-baseline gap-1.5 sm:gap-2">
+              <span className="font-display text-sm font-extrabold text-navy sm:text-lg">
                 {money(product.price_cents, currencySymbol)}
               </span>
               {onSale && (
-                <span className="text-xs text-slate-400 line-through">
+                <span className="text-[10px] text-slate-400 line-through sm:text-xs">
                   {money(product.compare_at_cents, currencySymbol)}
                 </span>
               )}
             </div>
-            <span className="text-[10px] font-medium uppercase tracking-wider text-aqua">Instant download</span>
+            <span className="hidden text-[10px] font-medium uppercase tracking-wider text-aqua sm:inline">Instant download</span>
           </div>
 
           <button
@@ -138,12 +138,12 @@ export function ProductCard({
               setAdded(true);
               setTimeout(() => setAdded(false), 1800);
             }}
-            className={`btn btn-primary !px-3.5 !py-2 !text-xs ${added ? "cart-added" : ""}`}
+            className={`btn btn-primary w-full !px-2.5 !py-1.5 !text-[11px] sm:w-auto sm:!px-3.5 sm:!py-2 sm:!text-xs ${added ? "cart-added" : ""}`}
             aria-label={`Add ${product.title} to cart`}
           >
             {added ? (
               <>
-                <Check size={14} /> Added
+                <Check size={13} /> Added
               </>
             ) : (
               "Add to Cart"

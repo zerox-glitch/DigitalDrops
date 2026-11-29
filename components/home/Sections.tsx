@@ -44,7 +44,7 @@ export function Marquee({ items }: { items: string }) {
 
 export function CategoryGrid({ categories }: { categories: { slug: string; name: string; tagline: string }[] }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3">
       {categories.map((category, i) => {
         const Icon = CATEGORY_ICONS[category.slug] ?? Sparkles;
         const gradients = [
@@ -65,19 +65,19 @@ export function CategoryGrid({ categories }: { categories: { slug: string; name:
           >
             <Link
               href={`/categories/${category.slug}`}
-              className={`group relative flex h-full min-h-[168px] flex-col justify-between overflow-hidden rounded-[22px] bg-gradient-to-br ${gradients[i % 6]} p-5 text-white shadow-[0_20px_45px_-30px_rgba(6,24,46,.7)] transition hover:-translate-y-1 hover:shadow-[0_28px_60px_-28px_rgba(37,99,235,.75)]`}
+              className={`group relative flex h-full min-h-[116px] flex-col justify-between overflow-hidden rounded-[18px] bg-gradient-to-br sm:min-h-[168px] sm:rounded-[22px] ${gradients[i % 6]} p-3.5 text-white shadow-[0_20px_45px_-30px_rgba(6,24,46,.7)] transition hover:-translate-y-1 hover:shadow-[0_28px_60px_-28px_rgba(37,99,235,.75)] sm:p-5`}
             >
-              <div className="absolute -right-6 -top-6 size-32 rounded-full border border-white/20" />
-              <div className="absolute -right-2 top-10 size-20 rounded-full border border-white/10" />
+              <div className="absolute -right-6 -top-6 size-24 rounded-full border border-white/20 sm:size-32" />
+              <div className="absolute -right-2 top-8 size-16 rounded-full border border-white/10 sm:top-10 sm:size-20" />
               <div className="relative flex items-start justify-between">
-                <span className="grid size-11 place-items-center rounded-2xl bg-white/15 backdrop-blur-sm">
-                  <Icon size={20} />
+                <span className="grid size-8 place-items-center rounded-xl bg-white/15 backdrop-blur-sm sm:size-11 sm:rounded-2xl">
+                  <Icon size={16} className="sm:size-5" />
                 </span>
-                <ArrowUpRight size={18} className="opacity-60 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+                <ArrowUpRight size={15} className="opacity-60 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 sm:size-[18px]" />
               </div>
-              <div className="relative mt-6">
-                <h3 className="font-display text-xl font-bold">{category.name}</h3>
-                <p className="mt-1 text-[13px] text-white/75">{category.tagline}</p>
+              <div className="relative mt-3 sm:mt-6">
+                <h3 className="font-display text-sm font-bold leading-tight sm:text-xl">{category.name}</h3>
+                <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-white/75 sm:mt-1 sm:text-[13px]">{category.tagline}</p>
               </div>
             </Link>
           </motion.div>
