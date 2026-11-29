@@ -137,7 +137,7 @@ export function Footer({
           <div>
             <Logo tone="light" />
             <p className="mt-4 max-w-[260px] text-sm leading-relaxed text-slate-soft">
-              Great digital products, delivered drop by drop. Made by a small studio that cares about the details.
+              Great digital books, delivered drop by drop. Made by an independent studio that cares about every page.
             </p>
             <div className="mt-5 flex items-center gap-2">
               {[

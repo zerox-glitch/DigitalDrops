@@ -287,7 +287,7 @@ export function Navbar({
                   ref={inputRef}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search ebooks, templates, presets…"
+                  placeholder="Search digital books, guides, editions…"
                   className="w-full bg-transparent text-[15px] text-navy outline-none placeholder:text-slate-400"
                   aria-label="Search products"
                 />

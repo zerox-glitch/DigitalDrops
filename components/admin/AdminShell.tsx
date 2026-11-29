@@ -8,6 +8,7 @@ import {
   BarChart3,
   Boxes,
   ChevronRight,
+  FolderKanban,
   Inbox,
   LayoutDashboard,
   LogOut,
@@ -25,7 +26,8 @@ import { logoutAdmin } from "@/app/admin/auth-actions";
 
 const NAV = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard, owner: false },
-  { href: "/admin/products", label: "Products", icon: Boxes, owner: false },
+  { href: "/admin/products", label: "Books & Cards", icon: Boxes, owner: false },
+  { href: "/admin/categories", label: "Categories", icon: FolderKanban, owner: false },
   { href: "/admin/orders", label: "Orders", icon: Inbox, owner: false },
   { href: "/admin/customers", label: "Customers", icon: Users, owner: false },
   { href: "/admin/analytics", label: "Analytics", icon: BarChart3, owner: false },

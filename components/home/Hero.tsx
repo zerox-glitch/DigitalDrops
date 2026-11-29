@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
-import { ArrowRight, Download, ShieldCheck, Sparkles, Star } from "lucide-react";
+import { motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, Download, ShieldCheck, Sparkles, Star } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { DropShape, MicroDrop } from "@/components/WaterDrop";
+import { MicroDrop } from "@/components/WaterDrop";
 import { CoverArt } from "@/components/CoverArt";
 import { money } from "@/lib/money";
 import type { Product } from "@/lib/store";
@@ -31,10 +31,8 @@ export function Hero({ headline, eyebrow, sub, primaryCta, secondaryCta, stats, 
   const mouseY = useMotionValue(0);
   const smoothX = useSpring(mouseX, { stiffness: 120, damping: 24 });
   const smoothY = useSpring(mouseY, { stiffness: 120, damping: 24 });
-  const cardShiftX = useTransform(smoothX, [-0.5, 0.5], [-14, 14]);
-  const cardShiftY = useTransform(smoothY, [-0.5, 0.5], [-12, 12]);
-  const dropShiftX = useTransform(smoothX, [-0.5, 0.5], [10, -10]);
-  const dropShiftY = useTransform(smoothY, [-0.5, 0.5], [8, -8]);
+  const cardShiftX = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
+  const cardShiftY = useTransform(smoothY, [-0.5, 0.5], [-8, 8]);
 
   function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
     if (reduced || !ref.current) return;
@@ -158,80 +156,8 @@ export function Hero({ headline, eyebrow, sub, primaryCta, secondaryCta, stats, 
           </motion.div>
         </div>
 
-        {/* droplet visual with floating product cards */}
-        <div className="relative mx-auto aspect-square w-full max-w-[460px]">
-          <motion.div
-            className="absolute inset-[14%] rounded-full"
-            style={{ background: "radial-gradient(circle at 50% 50%, rgba(56,189,248,.4), transparent 68%)", filter: "blur(10px)" }}
-            animate={reduced ? {} : { scale: [1, 1.07, 1] }}
-            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-          />
-          {[0, 1, 2].map((i) => (
-            <motion.span
-              key={i}
-              aria-hidden
-              className="absolute left-1/2 top-1/2 rounded-full border border-sky/25"
-              style={{ width: `${44 + i * 18}%`, aspectRatio: "1", x: "-50%", y: "-50%" }}
-              animate={reduced ? {} : { scale: [0.95, 1.05, 0.95], opacity: [0.55, 0.12, 0.55] }}
-              transition={{ duration: 10 + i * 2.5, repeat: Infinity, ease: "easeInOut" }}
-            />
-          ))}
-          <motion.div
-            className="absolute left-1/2 top-1/2 z-10"
-            style={{
-              x: "-50%",
-              y: "-50%",
-              translateX: reduced ? 0 : dropShiftX,
-              translateY: reduced ? 0 : dropShiftY,
-            }}
-            animate={reduced ? {} : { y: ["-52%", "-47%", "-52%"], rotate: [-3, 3, -3] }}
-            transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <DropShape size={210} idle interactive />
-          </motion.div>
-
-          {featured.slice(0, 3).map((product, i) => {
-            const positions = [
-              { top: "4%", left: "0%", rotate: -6, depth: 1 },
-              { bottom: "10%", left: "-2%", rotate: 5, depth: 1.6 },
-              { top: "18%", right: "-4%", rotate: 7, depth: 2.2 },
-            ];
-            const pos = positions[i];
-            return (
-              <motion.div
-                key={product.id}
-                initial={{ opacity: 0, y: 26, scale: 0.92 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ delay: 0.9 + i * 0.16, duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
-                style={{
-                  ...pos,
-                  rotate: pos.rotate,
-                  translateX: reduced ? 0 : cardShiftX,
-                  translateY: reduced ? 0 : cardShiftY,
-                }}
-                className="absolute z-20 w-[42%] max-w-[190px]"
-              >
-                <motion.div
-                  animate={reduced ? {} : { y: [0, -10 * pos.depth, 0] }}
-                  transition={{ duration: 6 + i * 1.2, repeat: Infinity, ease: "easeInOut" }}
-                >
-                  <Link
-                    href={`/shop/${product.slug}`}
-                    className="group block overflow-hidden rounded-2xl border border-white/25 bg-white/10 p-1.5 shadow-[0_24px_50px_-24px_rgba(6,24,46,.9)] backdrop-blur-md transition hover:-translate-y-1 hover:border-sky/70"
-                  >
-                    <div className="aspect-[4/3] overflow-hidden rounded-xl">
-                      <CoverArt product={product} size="thumb" />
-                    </div>
-                    <div className="px-1.5 py-1.5">
-                      <p className="line-clamp-1 text-[11px] font-semibold text-white">{product.title}</p>
-                      <p className="text-[10px] font-bold text-aqua">{money(product.price_cents, currencySymbol)}</p>
-                    </div>
-                  </Link>
-                </motion.div>
-              </motion.div>
-            );
-          })}
-        </div>
+        {/* Interactive auto-switching 3D stacked book card deck */}
+        <HeroCardStack featured={featured} currencySymbol={currencySymbol} reduced={!!reduced} shiftX={cardShiftX} shiftY={cardShiftY} />
       </motion.div>
 
       {/* wave divider */}
@@ -247,6 +173,186 @@ export function Hero({ headline, eyebrow, sub, primaryCta, secondaryCta, stats, 
         />
       </svg>
     </section>
+  );
+}
+
+function HeroCardStack({
+  featured,
+  currencySymbol,
+  reduced,
+  shiftX,
+  shiftY,
+}: {
+  featured: Product[];
+  currencySymbol: string;
+  reduced: boolean;
+  shiftX: MotionValue<number>;
+  shiftY: MotionValue<number>;
+}) {
+  const deck = featured.slice(0, 4);
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (reduced || paused || deck.length <= 1) return;
+    const id = setInterval(() => {
+      setActive((i) => (i + 1) % deck.length);
+    }, 3600);
+    return () => clearInterval(id);
+  }, [reduced, paused, deck.length]);
+
+  if (deck.length === 0) {
+    return (
+      <div className="relative mx-auto flex w-full max-w-[400px] flex-col items-center">
+        <div className="w-full overflow-hidden rounded-[28px] border border-white/20 bg-white/10 p-6 text-center shadow-[0_30px_70px_-24px_rgba(4,18,40,0.9)] backdrop-blur-xl">
+          <div className="mx-auto grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-bright to-aqua text-white shadow-lg">
+            <BookOpen size={26} />
+          </div>
+          <p className="mt-5 font-display text-xl font-bold text-white">Next Digital Book Drop</p>
+          <p className="mt-2 text-sm text-sky-100/75">
+            New digital books are being prepared. Add books from your admin panel to feature them in this stack.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  const prev = () => setActive((i) => (i - 1 + deck.length) % deck.length);
+  const next = () => setActive((i) => (i + 1) % deck.length);
+
+  return (
+    <div
+      className="relative mx-auto w-full max-w-[420px] pb-14 pt-2 sm:pr-10"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      {/* Ambient aquatic glow behind the deck */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -inset-6 rounded-full opacity-60 blur-3xl"
+        style={{ background: "radial-gradient(circle at 50% 45%, rgba(56,189,248,0.42), transparent 70%)" }}
+      />
+
+      <motion.div
+        style={{ x: reduced ? 0 : shiftX, y: reduced ? 0 : shiftY }}
+        className="relative h-[400px] w-full sm:h-[430px]"
+      >
+        {deck.map((product, idx) => {
+          const offset = (idx - active + deck.length) % deck.length;
+          const isFront = offset === 0;
+          const layerScale = Math.max(0.8, 1 - offset * 0.065);
+          const layerX = offset * 22;
+          const layerY = offset * 14;
+          const layerRotate = offset * 3.5;
+          const layerOpacity = Math.max(0.35, 1 - offset * 0.22);
+
+          return (
+            <motion.div
+              key={product.id}
+              initial={false}
+              animate={{
+                scale: layerScale,
+                x: layerX,
+                y: layerY,
+                rotate: layerRotate,
+                opacity: layerOpacity,
+                zIndex: deck.length - offset,
+              }}
+              transition={{ type: "spring", stiffness: 260, damping: 26 }}
+              onClick={() => {
+                if (!isFront) setActive(idx);
+              }}
+              className={`absolute inset-0 origin-bottom-left ${isFront ? "" : "cursor-pointer"}`}
+            >
+              <div
+                className={`flex h-full flex-col overflow-hidden rounded-[26px] border p-3 shadow-[0_32px_70px_-24px_rgba(4,18,40,0.95)] backdrop-blur-xl transition-colors ${
+                  isFront
+                    ? "border-sky/45 bg-gradient-to-b from-white/18 to-ocean/90"
+                    : "border-white/20 bg-ocean/80 hover:border-sky/40"
+                }`}
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[18px]">
+                  <CoverArt product={product} />
+                  {product.badge && (
+                    <span className="absolute left-3 top-3 rounded-full bg-navy/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-aqua backdrop-blur-md">
+                      {product.badge}
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex flex-1 flex-col justify-between px-2 pb-1 pt-3.5">
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-sky">
+                      {product.category_name ?? product.category}
+                    </p>
+                    <h3 className="mt-1 line-clamp-1 font-display text-lg font-extrabold text-white sm:text-xl">
+                      {product.title}
+                    </h3>
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-sky-100/75">
+                      {product.subtitle}
+                    </p>
+                  </div>
+
+                  <div className="mt-3 flex items-center justify-between gap-3 border-t border-white/12 pt-3">
+                    <div>
+                      <span className="font-display text-xl font-extrabold text-white">
+                        {money(product.price_cents, currencySymbol)}
+                      </span>
+                      <span className="ml-2 text-[10px] font-semibold uppercase tracking-wider text-aqua">
+                        Instant PDF
+                      </span>
+                    </div>
+                    {isFront && (
+                      <Link
+                        href={`/shop/${product.slug}`}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-bright to-aqua px-4 py-2 text-xs font-bold text-white shadow-lg transition hover:brightness-110"
+                      >
+                        View book <ArrowRight size={13} />
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          );
+        })}
+      </motion.div>
+
+      {/* Deck controls */}
+      {deck.length > 1 && (
+        <div className="mt-8 flex items-center justify-center gap-3 sm:pr-6">
+          <button
+            type="button"
+            onClick={prev}
+            aria-label="Previous book"
+            className="grid size-8 place-items-center rounded-full border border-white/20 bg-white/10 text-white transition hover:border-sky hover:bg-white/20"
+          >
+            <ChevronLeft size={15} />
+          </button>
+          <div className="flex items-center gap-1.5">
+            {deck.map((item, i) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActive(i)}
+                aria-label={`Show ${item.title}`}
+                className={`h-1.5 rounded-full transition-all ${
+                  i === active ? "w-6 bg-aqua" : "w-1.5 bg-white/30 hover:bg-white/60"
+                }`}
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={next}
+            aria-label="Next book"
+            className="grid size-8 place-items-center rounded-full border border-white/20 bg-white/10 text-white transition hover:border-sky hover:bg-white/20"
+          >
+            <ChevronRight size={15} />
+          </button>
+        </div>
+      )}
+    </div>
   );
 }
 
