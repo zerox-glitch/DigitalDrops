@@ -7,7 +7,6 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
 import { LoadingScreen } from "@/components/LoadingScreen";
-import { getSessionUser } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
 import { getCategories } from "@/lib/store";
 
@@ -40,8 +39,7 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [user, settings, categories] = await Promise.all([
-    getSessionUser().catch(() => null),
+  const [settings, categories] = await Promise.all([
     getSettings(),
     getCategories().catch(() => []),
   ]);
@@ -59,7 +57,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             Skip to content
           </a>
           <Navbar
-            user={user}
             announcement={settings.announcement}
             announcementEnabled={settings.announcementEnabled}
           />

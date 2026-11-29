@@ -27,6 +27,7 @@ export function ProductCard({
 }) {
   const { addToCart, toggleWishlist, isWishlisted, wishlist } = useShop();
   const [added, setAdded] = useState(false);
+  const [spot, setSpot] = useState<{ x: number; y: number; active: boolean }>({ x: 50, y: 50, active: false });
   const reduced = useReducedMotion();
   const saved = isWishlisted(product.id);
   void wishlist;
@@ -39,8 +40,23 @@ export function ProductCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.5, delay: Math.min(index * 0.06, 0.4), ease: [0.2, 0.8, 0.2, 1] }}
-      className="group relative flex flex-col overflow-hidden rounded-[22px] border border-mist bg-white card-hover"
+      onMouseMove={(e) => {
+        if (reduced) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        setSpot({ x: e.clientX - r.left, y: e.clientY - r.top, active: true });
+      }}
+      onMouseLeave={() => setSpot((s) => ({ ...s, active: false }))}
+      className="group relative flex flex-col overflow-hidden rounded-[22px] border border-mist/90 bg-white shadow-[0_12px_32px_-24px_rgba(6,24,46,0.35)] card-hover"
     >
+      {/* Interactive liquid-light cursor spotlight */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
+        style={{
+          opacity: spot.active ? 1 : 0,
+          background: `radial-gradient(280px circle at ${spot.x}px ${spot.y}px, rgba(56, 189, 248, 0.14), transparent 70%)`,
+        }}
+      />
       <Link href={`/shop/${product.slug}`} className="relative block aspect-[4/3] overflow-hidden">
         <div className="h-full w-full transition-transform duration-700 group-hover:scale-[1.06]">
           <CoverArt product={product} />

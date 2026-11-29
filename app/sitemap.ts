@@ -3,7 +3,7 @@ import { getCategories, getProducts } from "@/lib/store";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = process.env.NEXT_PUBLIC_SITE_URL || "https://digitaldrops.store";
-  const staticRoutes = ["", "/shop", "/categories", "/about", "/contact", "/terms", "/cart", "/account/login"].map(
+  const staticRoutes = ["", "/shop", "/categories", "/about", "/contact", "/terms", "/cart"].map(
     (route) => ({
       url: `${base}${route}`,
       lastModified: new Date(),

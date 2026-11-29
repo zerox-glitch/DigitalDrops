@@ -24,15 +24,11 @@ export default async function WishlistPage() {
       <PageHeader
         eyebrow="Saved for later"
         title="Your wishlist"
-        description={
-          user
-            ? "The products you've marked. Saved to your account and on this device."
-            : "Saved on this device. Create an account to keep it in sync everywhere."
-        }
+        description="Products you've bookmarked on this device — ready whenever you are."
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Wishlist" }]}
       />
       <section className="container-drops py-8 sm:py-12">
-        <WishlistView products={products} currencySymbol={settings.currencySymbol} loggedIn={!!user} />
+        <WishlistView products={[]} currencySymbol={settings.currencySymbol} loggedIn={false} />
       </section>
     </>
   );

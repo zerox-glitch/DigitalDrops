@@ -135,7 +135,7 @@ export function HowItWorks() {
 const BENEFITS = [
   { icon: Zap, title: "Instant delivery", body: "Download links unlock the moment your payment clears — no waiting, no shipping." },
   { icon: ShieldCheck, title: "Secure payments", body: "PCI-compliant checkout with encrypted card handling and signed download links." },
-  { icon: RefreshCw, title: "Lifetime access", body: "Your library lives in your account. Re-download any file, any time, on any device." },
+  { icon: RefreshCw, title: "Zero-friction access", body: "No accounts or passwords to remember. Direct download links arrive in your inbox instantly." },
   { icon: Sparkles, title: "Free updates", body: "Every new edition and revision lands in your library automatically, at no cost." },
 ];
 

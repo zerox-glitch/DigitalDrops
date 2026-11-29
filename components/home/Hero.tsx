@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, Download, ShieldCheck, Sparkles, Star } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { DropShape, MicroDrop } from "@/components/WaterDrop";
@@ -27,13 +27,36 @@ export function Hero({ headline, eyebrow, sub, primaryCta, secondaryCta, stats, 
   const orbY = useTransform(scrollYProgress, [0, 1], [0, 120]);
   const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const smoothX = useSpring(mouseX, { stiffness: 120, damping: 24 });
+  const smoothY = useSpring(mouseY, { stiffness: 120, damping: 24 });
+  const cardShiftX = useTransform(smoothX, [-0.5, 0.5], [-14, 14]);
+  const cardShiftY = useTransform(smoothY, [-0.5, 0.5], [-12, 12]);
+  const dropShiftX = useTransform(smoothX, [-0.5, 0.5], [10, -10]);
+  const dropShiftY = useTransform(smoothY, [-0.5, 0.5], [8, -8]);
+
+  function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
+    if (reduced || !ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
+    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
+  }
+
+  function handleMouseLeave() {
+    mouseX.set(0);
+    mouseY.set(0);
+  }
+
   const words = headline.split(" ");
 
   return (
     <section
       ref={ref}
       data-hero-area
-      className="hero-gradient relative -mt-[68px] overflow-hidden pb-20 pt-[124px] text-white sm:pb-24"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="hero-gradient relative -mt-[68px] overflow-hidden pb-20 pt-[132px] text-white sm:pb-24"
       aria-labelledby="hero-heading"
     >
       {/* floating droplets + glowing orbs */}
@@ -155,7 +178,12 @@ export function Hero({ headline, eyebrow, sub, primaryCta, secondaryCta, stats, 
           ))}
           <motion.div
             className="absolute left-1/2 top-1/2 z-10"
-            style={{ x: "-50%", y: "-50%" }}
+            style={{
+              x: "-50%",
+              y: "-50%",
+              translateX: reduced ? 0 : dropShiftX,
+              translateY: reduced ? 0 : dropShiftY,
+            }}
             animate={reduced ? {} : { y: ["-52%", "-47%", "-52%"], rotate: [-3, 3, -3] }}
             transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
           >
@@ -175,7 +203,12 @@ export function Hero({ headline, eyebrow, sub, primaryCta, secondaryCta, stats, 
                 initial={{ opacity: 0, y: 26, scale: 0.92 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ delay: 0.9 + i * 0.16, duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
-                style={{ ...pos, rotate: pos.rotate }}
+                style={{
+                  ...pos,
+                  rotate: pos.rotate,
+                  translateX: reduced ? 0 : cardShiftX,
+                  translateY: reduced ? 0 : cardShiftY,
+                }}
                 className="absolute z-20 w-[42%] max-w-[190px]"
               >
                 <motion.div

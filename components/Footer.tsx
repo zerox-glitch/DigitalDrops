@@ -111,7 +111,7 @@ export function Footer({
               <li><Link href="/contact" className="transition hover:text-sky">Contact</Link></li>
               <li><Link href="/contact#faq" className="transition hover:text-sky">FAQ</Link></li>
               <li><Link href="/terms" className="transition hover:text-sky">Terms & licence</Link></li>
-              <li><Link href="/account" className="transition hover:text-sky">My library</Link></li>
+              <li><Link href="/account/wishlist" className="transition hover:text-sky">Wishlist</Link></li>
             </ul>
           </nav>
 
