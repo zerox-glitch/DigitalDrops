@@ -1,6 +1,10 @@
 import path from "node:path";
 import fs from "node:fs";
+import os from "node:os";
+import { AsyncLocalStorage } from "node:async_hooks";
 import { fileURLToPath } from "node:url";
+
+const bootContext = new AsyncLocalStorage<boolean>();
 
 export type Row = Record<string, any>;
 export type Result<T = Row> = { rows: T[]; rowCount: number };
@@ -53,7 +57,9 @@ async function createDriver(): Promise<Driver> {
       return process.cwd();
     }
   })();
-  const dir = path.join(root, ".data", "pglite");
+  const dir = process.env.VERCEL
+    ? path.join(os.tmpdir(), "digitaldrops-pglite")
+    : path.join(root, ".data", "pglite");
   fs.mkdirSync(dir, { recursive: true });
   const db = new PGlite(dir);
   await db.waitReady;
@@ -75,9 +81,9 @@ export function getDriver() {
 /** Run a query. Use `?` placeholders; they are converted to $1..$n. */
 export async function q<T = Row>(text: string, params: any[] = []): Promise<Result<T>> {
   const driver = await getDriver();
-  // While the schema/seed runs, inner queries must not await the boot promise
-  // again (that would deadlock), so we simply skip the check during boot.
-  if (!globalForDb.__dropsBooting) await ensureSchema(driver);
+  // Only skip ensureSchema for queries running inside the schema/seed boot context itself;
+  // all concurrent user requests must wait for ensureSchema to finish.
+  if (!bootContext.getStore()) await ensureSchema(driver);
   const res = await driver.query(pgPlaceholders(text), params);
   return { rows: res.rows as T[], rowCount: res.rows.length };
 }
@@ -99,24 +105,23 @@ export async function one<T = Row>(text: string, params: any[] = []): Promise<T 
 
 export function ensureSchema(driver?: Driver) {
   if (!globalForDb.__dropsReady) {
-    globalForDb.__dropsBooting = true;
-    globalForDb.__dropsReady = (async () => {
-      const d = driver ?? (await getDriver());
-      const { SCHEMA_SQL } = await import("./schema");
-      if (d.kind === "pglite") {
-        await d.exec!(SCHEMA_SQL);
-      } else {
-        await d.query(SCHEMA_SQL);
-      }
-      const { seedIfEmpty } = await import("./seed");
-      await seedIfEmpty();
-      globalForDb.__dropsBooting = false;
-    })().catch((err) => {
-      // let a later request retry instead of caching a broken promise forever
-      globalForDb.__dropsReady = undefined;
-      globalForDb.__dropsBooting = false;
-      throw err;
-    });
+    globalForDb.__dropsReady = bootContext
+      .run(true, async () => {
+        const d = driver ?? (await getDriver());
+        const { SCHEMA_SQL } = await import("./schema");
+        if (d.kind === "pglite") {
+          await d.exec!(SCHEMA_SQL);
+        } else {
+          await d.query(SCHEMA_SQL);
+        }
+        const { seedIfEmpty } = await import("./seed");
+        await seedIfEmpty();
+      })
+      .catch((err) => {
+        // let a later request retry instead of caching a broken promise forever
+        globalForDb.__dropsReady = undefined;
+        throw err;
+      });
   }
   return globalForDb.__dropsReady;
 }

@@ -134,10 +134,7 @@ export function ReviewsSection({
             )
           ) : (
             <div className="rounded-2xl border border-mist bg-mist/30 p-4 text-sm text-slate-600">
-              <a href="/account/login" className="font-semibold text-royal hover:underline">
-                Sign in
-              </a>{" "}
-              to leave a review. Verified buyers get a badge.
+              Reviews are collected from verified buyers after purchase.
             </div>
           )}
 

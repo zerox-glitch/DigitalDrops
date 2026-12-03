@@ -2,24 +2,24 @@ import { q, one, newId } from "./db";
 
 export const DEFAULT_SETTINGS = {
   storeName: "Digital Drops",
-  tagline: "Great digital products, delivered drop by drop.",
+  tagline: "Great digital books, delivered drop by drop.",
   currency: "USD",
   currencySymbol: "$",
   supportEmail: "hello@digitaldrops.store",
   announcement: "Instant delivery · Lifetime access · 30-day guarantee",
   announcementEnabled: true,
   heroEyebrow: "The drop is in",
-  heroHeadline: "Premium digital products. Delivered in a drop.",
+  heroHeadline: "Premium digital books. Delivered in a drop.",
   heroSub:
-    "Thoughtfully made ebooks, templates and toolkits for creators who care about the details. Buy once, download instantly, keep forever.",
-  heroPrimaryCta: "Shop the collection",
+    "Thoughtfully written digital books and editions for readers who care about the details. Buy once, download instantly, keep forever.",
+  heroPrimaryCta: "Shop digital books",
   heroSecondaryCta: "Browse categories",
   marquee:
-    "Instant delivery · Secure checkout · Lifetime updates · Designed in-house · Loved by 10,000+ creators ·",
-  footerNote: "Digital Drops — independent studio, est. 2024",
+    "Instant PDF delivery · Secure checkout · Independent publishing · Read on any device ·",
+  footerNote: "Digital Drops — independent digital bookstore, est. 2024",
   stripeEnabled: false,
   taxPercent: 0,
-  freeMonthlyGift: "A free product in your inbox every month. No noise, just good work.",
+  freeMonthlyGift: "A free digital book in your inbox every month. No noise, just great reading.",
   faq: [
     {
       q: "How do I get my files after purchase?",

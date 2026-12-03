@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
-import { DropShape } from "./WaterDrop";
+import { DropShape, LogoDrop } from "./WaterDrop";
 
 export function Logo({
   tone = "light",
@@ -30,7 +30,7 @@ export function Logo({
       onMouseLeave={() => setSplashing(false)}
     >
       <span className="relative inline-flex items-center justify-center">
-        <DropShape size={size} idle interactive ring={splashing} />
+        <LogoDrop size={size} ring={splashing} />
         {splashing && !reduced && (
           <>
             {[

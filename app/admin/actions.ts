@@ -387,3 +387,59 @@ export async function signOutAdmin() {
   if (admin) await audit(admin.email, "admin.signed_out", "");
   redirect("/admin/login");
 }
+
+/* ----------------------------- categories ----------------------------- */
+export async function saveCategory(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const admin = await requireAdmin();
+  try {
+    await assertCsrf(str(form, "csrf"));
+    const originalSlug = str(form, "originalSlug");
+    const name = str(form, "name");
+    if (name.length < 2) return { ok: false, message: "Category name must be at least 2 characters." };
+    const slug = slugify(str(form, "slug") || name);
+    if (!slug) return { ok: false, message: "Invalid category slug." };
+    const tagline = str(form, "tagline");
+    const sortOrder = Math.round(num(form, "sortOrder", 0));
+
+    if (originalSlug) {
+      await q(
+        "UPDATE categories SET slug = ?, name = ?, tagline = ?, sort_order = ? WHERE slug = ?",
+        [slug, name, tagline, sortOrder, originalSlug]
+      );
+      if (originalSlug !== slug) {
+        await q("UPDATE products SET category = ? WHERE category = ?", [slug, originalSlug]);
+      }
+      await audit(admin.email, "category.updated", `${name} (${slug})`);
+    } else {
+      const existing = await one("SELECT slug FROM categories WHERE slug = ?", [slug]);
+      if (existing) return { ok: false, message: `A category with slug "${slug}" already exists.` };
+      await q(
+        "INSERT INTO categories (slug, name, tagline, sort_order) VALUES (?, ?, ?, ?)",
+        [slug, name, tagline, sortOrder]
+      );
+      await audit(admin.email, "category.created", `${name} (${slug})`);
+    }
+
+    revalidatePath("/");
+    revalidatePath("/shop");
+    revalidatePath("/categories");
+    revalidatePath("/admin/categories");
+    revalidatePath("/admin/products");
+    return { ok: true, message: originalSlug ? "Category updated." : "Category added." };
+  } catch (err: any) {
+    return { ok: false, message: err?.message || "Could not save category." };
+  }
+}
+
+export async function deleteCategory(form: FormData) {
+  const admin = await requireAdmin();
+  await assertCsrf(str(form, "csrf"));
+  const slug = str(form, "slug");
+  if (!slug) return;
+  await q("DELETE FROM categories WHERE slug = ?", [slug]);
+  await audit(admin.email, "category.deleted", slug);
+  revalidatePath("/");
+  revalidatePath("/shop");
+  revalidatePath("/categories");
+  revalidatePath("/admin/categories");
+}

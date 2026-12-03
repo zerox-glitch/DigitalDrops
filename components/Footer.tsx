@@ -50,7 +50,77 @@ export function Footer({
   }
 
   return (
-    <footer className="relative overflow-hidden bg-ocean pb-8 pt-16 text-slate-soft">
+    <footer className="relative overflow-hidden bg-ocean pb-8 pt-20 text-slate-soft">
+      {/* Full-footer watery wave & caustic aquatic atmosphere */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        {/* Deep watery gradient sheen */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(14, 74, 138, 0.35) 0%, rgba(10, 37, 64, 0.15) 45%, rgba(6, 24, 46, 0.55) 100%)",
+          }}
+        />
+        {/* Upper flowing wave ribbon across full width */}
+        <div className="wave-layer-footer-a absolute inset-x-0 top-0 flex h-[58%] w-[200%] opacity-25">
+          <svg viewBox="0 0 1200 220" preserveAspectRatio="none" className="h-full w-1/2 shrink-0">
+            <path
+              d="M0 70 C200 10, 400 130, 600 68 C800 6, 1000 126, 1200 70 L1200 220 L0 220 Z"
+              fill="url(#footerWaveFullA1)"
+            />
+            <defs>
+              <linearGradient id="footerWaveFullA1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.45" />
+                <stop offset="100%" stopColor="#1D4ED8" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <svg viewBox="0 0 1200 220" preserveAspectRatio="none" className="h-full w-1/2 shrink-0">
+            <path
+              d="M0 70 C200 10, 400 130, 600 68 C800 6, 1000 126, 1200 70 L1200 220 L0 220 Z"
+              fill="url(#footerWaveFullA2)"
+            />
+            <defs>
+              <linearGradient id="footerWaveFullA2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.45" />
+                <stop offset="100%" stopColor="#1D4ED8" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        {/* Lower counter-drifting ocean wave across full width */}
+        <div className="wave-layer-footer-b absolute inset-x-0 bottom-0 flex h-[62%] w-[200%] opacity-22">
+          <svg viewBox="0 0 1200 240" preserveAspectRatio="none" className="h-full w-1/2 shrink-0">
+            <path
+              d="M0 95 C220 160, 420 25, 640 90 C860 155, 1040 30, 1200 95 L1200 240 L0 240 Z"
+              fill="url(#footerWaveFullB1)"
+            />
+            <defs>
+              <linearGradient id="footerWaveFullB1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#22D3EE" stopOpacity="0.35" />
+                <stop offset="100%" stopColor="#0A2540" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <svg viewBox="0 0 1200 240" preserveAspectRatio="none" className="h-full w-1/2 shrink-0">
+            <path
+              d="M0 95 C220 160, 420 25, 640 90 C860 155, 1040 30, 1200 95 L1200 240 L0 240 Z"
+              fill="url(#footerWaveFullB2)"
+            />
+            <defs>
+              <linearGradient id="footerWaveFullB2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#22D3EE" stopOpacity="0.35" />
+                <stop offset="100%" stopColor="#0A2540" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        {/* Luminous water-surface top hairline */}
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky/50 to-transparent" />
+      </div>
+
       <div
         aria-hidden
         className="pointer-events-none absolute -left-24 -top-24 size-[420px] rounded-full opacity-40 blur-3xl"
@@ -67,7 +137,7 @@ export function Footer({
           <div>
             <Logo tone="light" />
             <p className="mt-4 max-w-[260px] text-sm leading-relaxed text-slate-soft">
-              Great digital products, delivered drop by drop. Made by a small studio that cares about the details.
+              Great digital books, delivered drop by drop. Made by an independent studio that cares about every page.
             </p>
             <div className="mt-5 flex items-center gap-2">
               {[
@@ -111,7 +181,7 @@ export function Footer({
               <li><Link href="/contact" className="transition hover:text-sky">Contact</Link></li>
               <li><Link href="/contact#faq" className="transition hover:text-sky">FAQ</Link></li>
               <li><Link href="/terms" className="transition hover:text-sky">Terms & licence</Link></li>
-              <li><Link href="/account" className="transition hover:text-sky">My library</Link></li>
+              <li><Link href="/account/wishlist" className="transition hover:text-sky">Wishlist</Link></li>
             </ul>
           </nav>
 

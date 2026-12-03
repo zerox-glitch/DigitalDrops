@@ -13,23 +13,23 @@ import { getSettings } from "@/lib/settings";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Digital Drops — Premium digital products, delivered in a drop",
+  title: "Digital Drops — Premium digital books, delivered in a drop",
   description:
-    "Ebooks, templates, presets and toolkits made with care. Buy once, download instantly, keep forever. Loved by 10,000+ creators.",
+    "Thoughtfully written digital books and ebooks made with care. Buy once, download instantly, keep forever.",
   alternates: { canonical: "/" },
 };
 
 export default async function HomePage() {
   const [products, categories, stats, settings] = await Promise.all([
-    getProducts({ limit: 12 }),
-    getCategories(),
-    getStats(),
+    getProducts({ limit: 12 }).catch(() => []),
+    getCategories().catch(() => []),
+    getStats().catch(() => ({ products: 0, customers: 0, rating: 4.9, downloads: 0 })),
     getSettings(),
   ]);
 
   const featured = products.filter((p) => p.featured).slice(0, 8);
   const showcase = featured.length >= 8 ? featured : products.slice(0, 8);
-  const heroProducts = showcase.slice(0, 3);
+  const heroProducts = showcase.slice(0, 4);
 
   return (
     <>
@@ -57,24 +57,34 @@ export default async function HomePage() {
           <SectionHeading
             align="left"
             eyebrow="This week's drop"
-            title="The pieces people keep coming back for"
-            description="Small batch, made in-house, priced without theatre. Every one includes lifetime updates."
+            title="The digital books readers keep coming back for"
+            description="Small batch, written in-house, priced without theatre. Every edition includes instant download."
           />
           <Link href="/shop" className="btn btn-ghost">
-            View all {products.length} products <ArrowRight size={15} />
+            View all {products.length} books <ArrowRight size={15} />
           </Link>
         </Reveal>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {showcase.map((product, i) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              index={i}
-              currencySymbol={settings.currencySymbol}
-            />
-          ))}
-        </div>
+        {showcase.length === 0 ? (
+          <div className="mt-8 rounded-[24px] border border-dashed border-sky/40 bg-mist/30 px-6 py-16 text-center">
+            <MicroDrop size={26} className="mx-auto" color="#38BDF8" />
+            <h3 className="mt-4 font-display text-xl font-bold text-navy">No products available yet</h3>
+            <p className="mx-auto mt-2 max-w-md text-sm text-slate-500">
+              Our next digital book drop is being prepared. Check back soon for new editions.
+            </p>
+          </div>
+        ) : (
+          <div className="mt-8 grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
+            {showcase.map((product, i) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                index={i}
+                currencySymbol={settings.currencySymbol}
+              />
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="bg-mist/40 py-16 sm:py-20" aria-labelledby="categories-heading">

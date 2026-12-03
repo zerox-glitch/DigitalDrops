@@ -7,7 +7,6 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
 import { LoadingScreen } from "@/components/LoadingScreen";
-import { getSessionUser } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
 import { getCategories } from "@/lib/store";
 
@@ -16,20 +15,20 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://digitaldrops.store"
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Digital Drops — Premium digital products, delivered in a drop",
+    default: "Digital Drops — Premium digital books, delivered in a drop",
     template: "%s · Digital Drops",
   },
   description:
-    "Thoughtfully made ebooks, templates, presets and toolkits. Buy once, download instantly, keep forever.",
-  keywords: ["digital products", "ebooks", "notion templates", "presets", "printables", "design assets"],
+    "Thoughtfully written digital books and ebooks. Buy once, download instantly, keep forever.",
+  keywords: ["digital books", "ebooks", "pdf books", "guides", "independent publishing"],
   openGraph: {
-    title: "Digital Drops — Premium digital products, delivered in a drop",
-    description: "Thoughtfully made ebooks, templates, presets and toolkits. Instantly delivered.",
+    title: "Digital Drops — Premium digital books, delivered in a drop",
+    description: "Thoughtfully written digital books and ebooks. Instantly delivered.",
     url: siteUrl,
     siteName: "Digital Drops",
     type: "website",
   },
-  twitter: { card: "summary_large_image", title: "Digital Drops", description: "Premium digital products, delivered in a drop." },
+  twitter: { card: "summary_large_image", title: "Digital Drops", description: "Premium digital books, delivered in a drop." },
   icons: { icon: "/favicon.svg" },
 };
 
@@ -40,8 +39,7 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [user, settings, categories] = await Promise.all([
-    getSessionUser().catch(() => null),
+  const [settings, categories] = await Promise.all([
     getSettings(),
     getCategories().catch(() => []),
   ]);
@@ -59,7 +57,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             Skip to content
           </a>
           <Navbar
-            user={user}
             announcement={settings.announcement}
             announcementEnabled={settings.announcementEnabled}
           />

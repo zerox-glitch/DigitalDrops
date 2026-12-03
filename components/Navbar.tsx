@@ -3,12 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "./Logo";
 import { useShop } from "./providers";
-
-export type NavUser = { id: string; name: string; email: string } | null;
 
 const LINKS = [
   { href: "/shop", label: "Shop" },
@@ -18,11 +16,9 @@ const LINKS = [
 ];
 
 export function Navbar({
-  user,
   announcement,
   announcementEnabled,
 }: {
-  user: NavUser;
   announcement: string;
   announcementEnabled: boolean;
 }) {
@@ -83,29 +79,76 @@ export function Navbar({
     return () => clearTimeout(timer);
   }, [query]);
 
-  const isDark = pathname === "/" && !scrolled;
-
   return (
     <>
-      {announcementEnabled && announcement && (
-        <div className="relative z-40 overflow-hidden bg-gradient-to-r from-royal via-bright to-aqua text-white">
-          <div className="container-drops flex items-center justify-center gap-2 py-1.5 text-center text-[11px] font-medium tracking-wide sm:text-xs">
-            <span className="inline-block size-1.5 animate-pulse rounded-full bg-white" />
-            {announcement}
-          </div>
-        </div>
-      )}
       <header
         className={`sticky top-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? "glass border-b border-mist/60 shadow-[0_10px_30px_-24px_rgba(6,24,46,.6)]"
-            : isDark
-              ? "bg-transparent"
-              : "bg-white/70 backdrop-blur-md"
+          scrolled ? "navbar-water-glass-scrolled" : "navbar-water-glass"
         }`}
       >
-        <nav className="container-drops flex h-[68px] items-center justify-between gap-3" aria-label="Main">
-          <Logo tone={isDark ? "light" : "dark"} />
+        {/* Animated water-wave glass refraction layers */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="wave-layer-a absolute inset-y-0 left-0 flex w-[200%] opacity-30">
+            <svg viewBox="0 0 1200 80" preserveAspectRatio="none" className="h-full w-1/2">
+              <path
+                d="M0 44 C150 18, 300 68, 450 40 C600 12, 750 64, 900 38 C1050 12, 1125 56, 1200 44 L1200 80 L0 80 Z"
+                fill="url(#navWaveGradA)"
+              />
+              <defs>
+                <linearGradient id="navWaveGradA" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.45" />
+                  <stop offset="50%" stopColor="#22D3EE" stopOpacity="0.65" />
+                  <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.45" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <svg viewBox="0 0 1200 80" preserveAspectRatio="none" className="h-full w-1/2">
+              <path
+                d="M0 44 C150 18, 300 68, 450 40 C600 12, 750 64, 900 38 C1050 12, 1125 56, 1200 44 L1200 80 L0 80 Z"
+                fill="url(#navWaveGradA2)"
+              />
+              <defs>
+                <linearGradient id="navWaveGradA2" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.45" />
+                  <stop offset="50%" stopColor="#22D3EE" stopOpacity="0.65" />
+                  <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.45" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div className="wave-layer-b absolute inset-y-0 left-0 flex w-[200%] opacity-22">
+            <svg viewBox="0 0 1200 80" preserveAspectRatio="none" className="h-full w-1/2">
+              <path
+                d="M0 32 C200 60, 400 8, 600 36 C800 64, 1000 10, 1200 32 L1200 80 L0 80 Z"
+                fill="url(#navWaveGradB)"
+              />
+              <defs>
+                <linearGradient id="navWaveGradB" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#0EA5E9" stopOpacity="0.35" />
+                  <stop offset="50%" stopColor="#7DD3FC" stopOpacity="0.55" />
+                  <stop offset="100%" stopColor="#0EA5E9" stopOpacity="0.35" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <svg viewBox="0 0 1200 80" preserveAspectRatio="none" className="h-full w-1/2">
+              <path
+                d="M0 32 C200 60, 400 8, 600 36 C800 64, 1000 10, 1200 32 L1200 80 L0 80 Z"
+                fill="url(#navWaveGradB2)"
+              />
+              <defs>
+                <linearGradient id="navWaveGradB2" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#0EA5E9" stopOpacity="0.35" />
+                  <stop offset="50%" stopColor="#7DD3FC" stopOpacity="0.55" />
+                  <stop offset="100%" stopColor="#0EA5E9" stopOpacity="0.35" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky/50 to-transparent" />
+        </div>
+
+        <nav className="container-drops relative flex h-[68px] items-center justify-between gap-3" aria-label="Main">
+          <Logo tone="light" />
 
           <ul className="hidden items-center gap-1 lg:flex">
             {LINKS.map((link) => {
@@ -114,21 +157,17 @@ export function Navbar({
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className={`relative rounded-full px-3.5 py-2 text-sm font-medium transition ${
-                      isDark
-                        ? active
-                          ? "text-white"
-                          : "text-white/75 hover:text-white"
-                        : active
-                          ? "text-royal"
-                          : "text-slate-600 hover:text-navy"
+                    className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 ${
+                      active
+                        ? "text-white"
+                        : "text-sky-100/85 hover:bg-white/10 hover:text-white"
                     }`}
                   >
                     {link.label}
                     {active && (
                       <motion.span
                         layoutId="nav-pill"
-                        className="absolute inset-0 -z-10 rounded-full bg-sky/12"
+                        className="absolute inset-0 -z-10 rounded-full border border-sky/40 bg-sky/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]"
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       />
                     )}
@@ -142,30 +181,24 @@ export function Navbar({
             <button
               onClick={() => setSearchOpen(true)}
               aria-label="Search products"
-              className={`grid size-10 place-items-center rounded-full transition ${
-                isDark ? "text-white/80 hover:bg-white/10 hover:text-white" : "text-slate-600 hover:bg-mist hover:text-navy"
-              }`}
+              className="grid size-10 place-items-center rounded-full text-sky-100/85 transition hover:bg-white/12 hover:text-white"
             >
               <Search size={18} />
             </button>
             <Link
               href="/account/wishlist"
               aria-label={`Wishlist${wishlist.length ? ` (${wishlist.length} items)` : ""}`}
-              className={`relative hidden size-10 place-items-center rounded-full transition sm:grid ${
-                isDark ? "text-white/80 hover:bg-white/10 hover:text-white" : "text-slate-600 hover:bg-mist hover:text-navy"
-              }`}
+              className="relative hidden size-10 place-items-center rounded-full text-sky-100/85 transition hover:bg-white/12 hover:text-white sm:grid"
             >
               <Heart size={18} />
               {wishlist.length > 0 && (
-                <span className="absolute right-1 top-1 size-2 rounded-full bg-rose-500 ring-2 ring-white/70" />
+                <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-rose-400 ring-2 ring-ocean" />
               )}
             </Link>
             <button
               onClick={() => setCartOpen(true)}
               aria-label={`Open cart${cartCount ? `, ${cartCount} items` : ""}`}
-              className={`relative grid size-10 place-items-center rounded-full transition ${
-                isDark ? "text-white/80 hover:bg-white/10 hover:text-white" : "text-slate-600 hover:bg-mist hover:text-navy"
-              }`}
+              className="relative grid size-10 place-items-center rounded-full text-sky-100/85 transition hover:bg-white/12 hover:text-white"
             >
               <ShoppingBag size={18} />
               <AnimatePresence>
@@ -176,7 +209,7 @@ export function Navbar({
                     animate={{ scale: [0.4, 1.35, 1] }}
                     exit={{ scale: 0 }}
                     transition={{ duration: 0.45 }}
-                    className="absolute -right-0.5 -top-0.5 grid min-w-[18px] place-items-center rounded-full bg-gradient-to-br from-bright to-sky px-1 text-[10px] font-bold text-white shadow"
+                    className="absolute -right-0.5 -top-0.5 grid min-w-[18px] place-items-center rounded-full bg-gradient-to-br from-aqua to-bright px-1 text-[10px] font-bold text-white shadow"
                   >
                     {cartCount}
                   </motion.span>
@@ -184,40 +217,11 @@ export function Navbar({
               </AnimatePresence>
             </button>
 
-            {user ? (
-              <Link
-                href="/account"
-                className={`ml-1 hidden items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold transition sm:flex ${
-                  isDark
-                    ? "border-white/25 text-white hover:border-sky hover:bg-white/10"
-                    : "border-mist bg-white text-navy hover:border-sky"
-                }`}
-              >
-                <span className="grid size-6 place-items-center rounded-full bg-gradient-to-br from-bright to-sky text-[10px] font-bold text-white">
-                  {(user.name || user.email).slice(0, 1).toUpperCase()}
-                </span>
-                {user.name?.split(" ")[0] || "Account"}
-              </Link>
-            ) : (
-              <Link
-                href="/account/login"
-                className={`ml-1 hidden items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition sm:flex ${
-                  isDark
-                    ? "bg-white text-navy hover:bg-mist"
-                    : "bg-navy text-white hover:bg-ocean"
-                }`}
-              >
-                <User size={14} /> Sign In
-              </Link>
-            )}
-
             <button
               onClick={() => setMenuOpen((v) => !v)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
-              className={`grid size-10 place-items-center rounded-full transition lg:hidden ${
-                isDark ? "text-white hover:bg-white/10" : "text-navy hover:bg-mist"
-              }`}
+              className="grid size-10 place-items-center rounded-full text-white transition hover:bg-white/12 lg:hidden"
             >
               {menuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -231,26 +235,26 @@ export function Navbar({
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.28, ease: "easeInOut" }}
-              className="overflow-hidden border-t border-mist bg-white lg:hidden"
+              className="overflow-hidden border-t border-sky/20 bg-navy/95 backdrop-blur-xl lg:hidden"
             >
-              <ul className="container-drops flex flex-col py-2">
+              <ul className="container-drops flex flex-col py-3">
                 {LINKS.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="flex items-center justify-between rounded-xl px-2 py-3 text-[15px] font-medium text-navy transition hover:bg-mist"
+                      className="flex items-center justify-between rounded-xl px-3 py-3 text-[15px] font-medium text-white/90 transition hover:bg-white/10 hover:text-white"
                     >
                       {link.label}
                       <span className="text-sky">→</span>
                     </Link>
                   </li>
                 ))}
-                <li className="mt-1 grid grid-cols-2 gap-2 pb-3 pt-2">
-                  <Link href="/account/wishlist" className="btn btn-ghost !py-2.5 !text-xs">
-                    <Heart size={14} /> Wishlist
-                  </Link>
-                  <Link href={user ? "/account" : "/account/login"} className="btn btn-primary !py-2.5 !text-xs">
-                    <User size={14} /> {user ? "My account" : "Sign in"}
+                <li className="mt-2 pb-2 pt-1">
+                  <Link
+                    href="/account/wishlist"
+                    className="flex w-full items-center justify-center gap-2 rounded-full border border-sky/30 bg-white/8 py-2.5 text-xs font-semibold text-white transition hover:bg-white/15"
+                  >
+                    <Heart size={14} /> Saved Wishlist
                   </Link>
                 </li>
               </ul>
@@ -263,7 +267,7 @@ export function Navbar({
         {searchOpen && (
           <>
             <motion.div
-              className="fixed inset-0 z-[90] bg-navy/40 backdrop-blur-sm"
+              className="fixed inset-0 z-[90] bg-navy/50 backdrop-blur-sm"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -283,7 +287,7 @@ export function Navbar({
                   ref={inputRef}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search ebooks, templates, presets…"
+                  placeholder="Search digital books, guides, editions…"
                   className="w-full bg-transparent text-[15px] text-navy outline-none placeholder:text-slate-400"
                   aria-label="Search products"
                 />

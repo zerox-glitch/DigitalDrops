@@ -47,26 +47,19 @@ export function WishlistView({
           {loggedIn ? "Nothing saved yet" : wishlist.length ? "Saved on this device" : "Nothing saved yet"}
         </h2>
         <p className="mx-auto mt-2 max-w-sm text-sm text-slate-500">
-          {loggedIn
-            ? "Tap the heart on any product to keep it here for later."
-            : "Tap the heart on a product and it will appear here. Sign in to keep it across devices."}
+          Tap the heart on any product to keep it saved right here for later.
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           <Link href="/shop" className="btn btn-primary !py-2.5 !text-sm">
             Browse the shop
           </Link>
-          {!loggedIn && (
-            <Link href="/account/login" className="btn btn-ghost !py-2.5 !text-sm">
-              Sign in
-            </Link>
-          )}
         </div>
       </div>
     );
   }
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3">
       {shown.map((product, i) => (
         <ProductCard key={product.id} product={product} index={i} currencySymbol={currencySymbol} />
       ))}

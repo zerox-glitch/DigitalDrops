@@ -218,7 +218,7 @@ export function ShopExplorer({
             </button>
           </div>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-4 xl:grid-cols-3">
             {filtered.map((product, i) => (
               <ProductCard key={product.id} product={product} index={i} currencySymbol={currencySymbol} />
             ))}

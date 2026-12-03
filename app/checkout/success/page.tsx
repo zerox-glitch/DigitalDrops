@@ -97,17 +97,16 @@ export default async function SuccessPage({
         )}
 
         <div className="mx-auto mt-8 flex max-w-2xl flex-wrap items-center justify-center gap-3 text-sm">
-          <Link href="/account" className="btn btn-primary">
-            Open my library
-          </Link>
-          <Link href="/shop" className="btn btn-ghost-light">
+          <Link href="/shop" className="btn btn-primary">
             Keep browsing
+          </Link>
+          <Link href="/contact" className="btn btn-ghost-light">
+            Need help?
           </Link>
         </div>
 
         <p className="mx-auto mt-6 max-w-md text-center text-[11px] leading-relaxed text-slate-400">
-          Download links stay valid for 30 days. After that, sign in and every file you own is one click away in your
-          library — no emails to hunt for.
+          Download links stay valid for 30 days and are also sent straight to your email — no account needed.
         </p>
       </div>
     </div>
